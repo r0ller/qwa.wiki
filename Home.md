@@ -18,6 +18,6 @@ All builds are debug builds without any optimization so the android app load tim
 
 The main parts of the repo are:
 - **qmlwasm1**: contains the qml ui logic (depends on qwa_pure_backend when compiled for native)
-- **qwa_pure_backend**: contains the backend logic. Building the qwa_pure_backend was not smooth as the project file settings did not make it to the effective qmake call so there's a manual_build.sh in the build-qwa_pure_backend-Debug directory.
+- **qwa_pure_backend**: contains the backend logic. Building the qwa_pure_backend was not smooth as the project file settings did not make it to the effective qmake call so there's a manual_build.sh and a build_wasm_lib.sh in the build-qwa_pure_backend-Debug directory.
 - **Android/qmlwasm1**: contains a full integration of the ui and backend in an [android app](https://github.com/r0ller/qwa/raw/main/Android/qmlwasm1/app/build/outputs/apk/debug/app-debug.apk)
 - **qwa_backend**: qt library variant of qwa_pure_backend but it does not work (yet) on android for whatever reasons
