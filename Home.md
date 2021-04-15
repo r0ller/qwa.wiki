@@ -1,12 +1,10 @@
-<iframe src="https://www.w3schools.com" title="W3Schools Free Online Web Tutorials"></iframe> 
-
 This is a sketch for a cross-platform architecture where the frontend is qml and the backend is c++. I know that qt is cross-platform by design but I was looking for a design with which I can have the same frontend and backend everywhere even in a client-server setup. So I started by decoupling the qml ui and looked for a design pattern with which the communication can be solved in each scenario. Finally, I chose the command design pattern and the scenarios are as follows:  
 
 - **native (desktop)**: has normal qml ui which if necessary (say on click of a button), passes a command object (stringified json object) to an exposed method which passes it on to the backend. The backend here is a library that exports a function that receives the command and returns the response. The library itself implements the rest of the command design pattern. The response is returned to the ui by invoking a qml method.
 
 - **android**: has a webassembly build of the same qml ui in a webview that passes the command json object via webmessage channel through the webview to the android java layer which passes it on to the c++ backend library via java native interface. The backend is the same c++ library but crosscompiled for android. The response is returned to the qml ui via webmessage channel. In this case only an android wrapper app is necessary that handles a webview for the ui and handles the "backend" calls. Theoretically, the same can be done on iOS as safari has the webmessage channel concept as well but I'm not familiar with that platform at all. [See demo here.](https://github.com/r0ller/qwa/raw/main/Android/qmlwasm1/app/build/outputs/apk/debug/app-debug.apk)
 
-- **browser**: this is a simple webassembly build of the native version with the addition that a static library needs to be created for the backend with emar.
+- **browser**: this is a simple webassembly build of the native version with the addition that a static library needs to be created for the backend with emar. [See online webassembly demo here.](https://r0ller.github.io/qwa)
 
 - **nodejs**: has a webassembly build of the same qml ui which is loaded on a GET request from the nodejs server. When necessary, the qml ui posts a command json object in a request to the appropriate endpoint of the nodejs server where the request is handled and the command json object is passed on to either a webassembly build of the backend library or a nodejs N-API C++ addon that wraps the backend logic. The response is then returned to the client from nodejs and then to the qml ui either via the webassembly built qml method invocation or via emscripten inline javascript.
 
