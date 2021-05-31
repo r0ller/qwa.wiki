@@ -4,7 +4,7 @@ This is a sketch for a cross-platform architecture where the frontend is qml and
 
 - **native (desktop)**: has normal qml ui which if necessary (say on click of a button), passes a command object (stringified json object) to an exposed method which passes it on to the backend. The backend here is a library that exports a function that receives the command and returns the response. The library itself implements the rest of the command design pattern. The response is returned to the ui by invoking a qml method.
 
-- **webapp**: this is a simple webassembly build of the native version with the addition that a static library needs to be created for the backend with emar. [Move the red rectangle by clicking here and there in the online webassembly demo.](https://r0ller.github.io/qwa)
+- **webapp**: this is a simple webassembly build of the native version with the addition that a static library needs to be created for the backend with emar. [Move the red rectangle by clicking here and there in the online webassembly demo.](https://r0ller.github.io/qwa) NOTE: I decided to recompile the project for Node JS so that one can just clone the project and start it like 'node index.js' as it's the most interesting scenario so the qml part of this webapp demo still works but the message passing between frontend and backend broke since the backend lib is now compiled for Node JS.
 
 - **android**: has a webassembly build of the same qml ui in a webview that passes the command json object via webmessage channel through the webview to the android java layer which passes it on to the c++ backend library via java native interface. The backend is the same c++ library but crosscompiled for android. The response is returned to the qml ui via webmessage channel. In this case only an android wrapper app is necessary that handles a webview for the ui and handles the "backend" calls. Theoretically, the same can be done on iOS as safari has the webmessage channel concept as well but I'm not familiar with that platform at all. [Download android app here.](https://github.com/r0ller/qwa/raw/main/Android/qmlwasm1/app/build/outputs/apk/debug/app-debug.apk)
 
@@ -13,7 +13,7 @@ This is a sketch for a cross-platform architecture where the frontend is qml and
 
 As this is currently just a sketch and there's no real command json object sent (and no command design pattern in place) when you click on the text "Hello world" only some test strings are sent like "Hello from QML" to backend and the response is "Returned from backend: Hello from QML".
 
-All builds are debug builds without any optimization so the android app load time is damn slow but afterwards it works just like the native one. I have not yet tweaked the project file so you need to comment/uncomment a few defines in the qmlwasm1 project file configuration to get a successful webassembly or native build. The following three defines determine the build:
+All builds are debug builds without any optimization so the android app load time is damn slow but afterwards it works just like the native one. I have not yet tweaked the project file so you need to comment/uncomment a few defines in the qmlwasm1 and in the qwa_pure_backend project file configuration to get a successful webassembly or native build. The following three defines determine the build:
 
 `__ANDROID__`  
 `__NODEJS__`  
